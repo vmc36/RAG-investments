@@ -11,6 +11,22 @@ from .empresas import Filtros, detectar_filtros, normalizar
 from .ingestao import Trecho
 
 RRF_K = 60          # constante padrão do Reciprocal Rank Fusion
+
+# Se a pergunta não cita nenhuma métrica ("vale vs itau no 3t26"), a busca não sabe o que
+# procurar e, num release de 160 páginas, traz qualquer coisa. Nesses casos ela procura
+# os destaques do trimestre, que é o que a pessoa costuma querer comparar.
+METRICAS = re.compile(
+    r"lucr|preju|receita|fatur|ebitda|ebit\b|margem|d[ií]vida|endivid|alavanc|produ[cç]|vend|volume|"
+    r"resultado|inadimpl|npl|roe|roic|caixa|fco|capex|investiment|dividend|jcp|juros|despes|custo|"
+    r"patrim|ativo|carteira|cr[eé]dito|pre[cç]o|gera[cç][aã]o|sinistr|[ií]ndice|taxa|cota[cç]",
+    re.IGNORECASE,
+)
+TERMOS_DESTAQUES = "destaques do trimestre: lucro líquido, receita líquida, EBITDA e resultado"
+
+
+def consulta_de_busca(pergunta: str) -> str:
+    """Texto usado na busca: a pergunta, mais os termos dos destaques se ela não cita métrica."""
+    return pergunta if METRICAS.search(pergunta) else f"{pergunta} ({TERMOS_DESTAQUES})"
 CANDIDATOS = 50     # quantos itens de cada ranking entram na fusão
 
 
@@ -92,7 +108,8 @@ class Buscador:
         filtros = detectar_filtros(pergunta) if usar_filtros else Filtros()
         grupos = list(product(sorted(filtros.empresas) or [None], sorted(filtros.periodos) or [None]))
         k_grupo = k if len(grupos) == 1 else max(2, math.ceil(k / len(grupos)))
-        vetor = self.embedder.pergunta(pergunta) if estrategia != "bm25" else None
+        consulta = consulta_de_busca(pergunta) if usar_filtros else pergunta
+        vetor = self.embedder.pergunta(consulta) if estrategia != "bm25" else None
 
         resultados, vistos = [], set()
         for empresa, periodo in grupos:
@@ -103,10 +120,10 @@ class Buscador:
             if estrategia in ("vetorial", "hibrida"):
                 rankings.append(self._ranking_vetorial(vetor, idx))
             if estrategia in ("bm25", "hibrida"):
-                rankings.append(self._ranking_bm25(pergunta, idx))
+                rankings.append(self._ranking_bm25(consulta, idx))
             candidatos = self._fundir(*rankings)
             if rerank:
-                candidatos = self._rerank(pergunta, candidatos[: k_grupo * 4])
+                candidatos = self._rerank(consulta, candidatos[: k_grupo * 4])
             for i, score in candidatos[:k_grupo]:
                 if i not in vistos:
                     vistos.add(i)

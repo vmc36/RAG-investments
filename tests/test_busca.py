@@ -79,3 +79,11 @@ def test_divisao_de_tabela_repete_cabecalho():
 def test_divisao_de_texto_respeita_tamanho():
     texto = "\n".join(f"frase número {i} do relatório" for i in range(300))
     assert all(len(p) <= 1600 for p in dividir_texto(texto, tamanho=1500))
+
+
+def test_pergunta_sem_metrica_busca_os_destaques():
+    from rag.busca import TERMOS_DESTAQUES, consulta_de_busca
+
+    assert TERMOS_DESTAQUES in consulta_de_busca("vale vs itau no 3t2026")
+    assert consulta_de_busca("Compare o lucro da Vale e do Itaú") == "Compare o lucro da Vale e do Itaú"
+    assert consulta_de_busca("Qual a margem EBITDA da Ambev?") == "Qual a margem EBITDA da Ambev?"
