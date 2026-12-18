@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+data/raw/*
+!data/raw/.gitkeep
+data/index/
+resultados/
+.env
+.env.*
+!.env.example
+.pytest_cache/
+.DS_Store
+# rascunhos pessoais
+post-linkedin.md

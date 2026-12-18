@@ -1,0 +1,45 @@
+# Documentos usados no projeto, tirados das centrais de resultados oficiais de cada empresa
+# (consultadas em 18/12/2026). Baixe com: python -m rag.baixar
+#
+# Itaú não publica um "release" curto: o documento equivalente é a Análise Gerencial da Operação.
+# Vale reporta em US$; Petrobras tem release em R$ e em US$ (usamos o em R$).
+
+itau:
+  pagina: https://www.itau.com.br/relacoes-com-investidores/resultados-e-relatorios/central-de-resultados/
+  documento: Análise Gerencial da Operação e Demonstrações Contábeis
+  arquivos:
+    1T26: https://api.mziq.com/mzfilemanager/v2/d/42787847-4cf6-4461-94a5-40ed237dca33/f6407337-eafd-ee57-d6dc-1719caaaff71?origin=2
+    2T26: https://api.mziq.com/mzfilemanager/v2/d/42787847-4cf6-4461-94a5-40ed237dca33/e950fa46-4ba0-6db4-e324-23883f242e73?origin=2
+    3T26: https://filemanager-cdn.mziq.com/published/42787847-4cf6-4461-94a5-40ed237dca33/204f63e4-ab81-4618-9707-de0a1be27314
+
+petrobras:
+  pagina: https://www.investidorpetrobras.com.br/resultados-e-comunicados/central-de-resultados/
+  documento: Release de Resultados em R$
+  arquivos:
+    1T26: https://api.mziq.com/mzfilemanager/v2/d/25fdf098-34f5-4608-b7fa-17d60b2de47d/c59102ba-ab78-db77-c32c-ba5923cfa6ff?origin=2
+    2T26: https://api.mziq.com/mzfilemanager/v2/d/25fdf098-34f5-4608-b7fa-17d60b2de47d/857e970b-1bf4-9ea4-093f-b93bfc2bac95?origin=2
+    3T26: https://filemanager-cdn.mziq.com/published/25fdf098-34f5-4608-b7fa-17d60b2de47d/fbcafe5c-10a1-4ea6-b4df-bd03e7aa0366
+
+vale:
+  pagina: https://ri-vale.mz-sites.com/informacoes-para-o-mercado/resultados-trimestrais/
+  documento: Desempenho da Vale / Resultado trimestral da Vale (US$)
+  arquivos:
+    1T26: https://api.mziq.com/mzfilemanager/v2/d/53207d1c-63b4-48f1-96b7-19869fae19fe/07ad1ae4-205c-7457-ad91-a9d53f1b5147?origin=2
+    2T26: https://api.mziq.com/mzfilemanager/v2/d/53207d1c-63b4-48f1-96b7-19869fae19fe/5f4bd27d-7617-e113-75fb-a8bf16031963?origin=2
+    3T26: https://filemanager-cdn.mziq.com/published/53207d1c-63b4-48f1-96b7-19869fae19fe/d490a890-ba8d-416e-b946-f9d8aa133cb1
+
+weg:
+  pagina: https://ri.weg.net/informacoes-financeiras/central-de-resultados/
+  documento: Release de Resultados
+  arquivos:
+    1T26: https://api.mziq.com/mzfilemanager/v2/d/50c1bd3e-8ac6-42d9-884f-b9d69f690602/e63c061a-638d-99dc-19c1-22a71328872a?origin=2
+    2T26: https://api.mziq.com/mzfilemanager/v2/d/50c1bd3e-8ac6-42d9-884f-b9d69f690602/9a78cad5-4da1-b36f-38ec-45060792f84c?origin=2
+    3T26: https://api.mziq.com/mzfilemanager/v2/d/50c1bd3e-8ac6-42d9-884f-b9d69f690602/0d843d22-bfd2-85e7-70be-4cfd65c4b0c4?origin=2
+
+ambev:
+  pagina: https://ri.ambev.com.br/
+  documento: Divulgação de Resultados
+  arquivos:
+    1T26: https://api.mziq.com/mzfilemanager/v2/d/c8182463-4b7e-408c-9d0f-42797662435e/ee2d7895-4d16-9dde-71a7-1f37e0fa321e?origin=2
+    2T26: https://api.mziq.com/mzfilemanager/v2/d/c8182463-4b7e-408c-9d0f-42797662435e/a5d0da58-db95-c9c5-32da-f2741b149048?origin=2
+    3T26: https://filemanager-cdn.mziq.com/published/c8182463-4b7e-408c-9d0f-42797662435e/3dd87ad9-1e38-4642-9267-a929b8d0a1b8

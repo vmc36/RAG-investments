@@ -1,0 +1,24 @@
+# Empresas indexadas. A chave é o nome da pasta em data/raw/<chave>/.
+# Os aliases são usados para detectar a empresa na pergunta e filtrar a busca.
+# Cuidado com aliases que são palavras comuns: "vale" também casa com "vale a pena".
+empresas:
+  itau:
+    nome: Itaú Unibanco
+    setor: Bancos
+    aliases: [itaú, itau, itaú unibanco, itub4]
+  petrobras:
+    nome: Petrobras
+    setor: Petróleo e gás
+    aliases: [petrobras, petr3, petr4]
+  vale:
+    nome: Vale
+    setor: Mineração
+    aliases: [vale, vale3]
+  weg:
+    nome: WEG
+    setor: Bens de capital
+    aliases: [weg, wege3]
+  ambev:
+    nome: Ambev
+    setor: Bebidas
+    aliases: [ambev, abev3]

@@ -1,0 +1,91 @@
+# Conjunto de avaliação.
+#
+# Gabarito pré-preenchido a partir dos PDFs em data/raw (fontes.yaml). O comentário de cada
+# pergunta diz a página e o trecho de onde o valor saiu: confira antes de publicar resultados.
+# Perguntas sem gabarito são puladas. Meta: 40 a 60 perguntas, misturando os tipos abaixo.
+#
+# Campos:
+#   pergunta:          texto da pergunta
+#   tipo:              direta | tabela | comparacao_trimestres | comparacao_empresas | sem_resposta
+#   valor_esperado:    número do gabarito, SEM separador de milhar e com ponto decimal.
+#                      "R$ 10.512 milhões" -> valor_esperado: 10512 e escala: milhoes
+#                      "R$ 10,5 bilhões"   -> valor_esperado: 10.5 e escala: bilhoes
+#   escala:            unidade | mil | milhoes | bilhoes | percentual
+#                      Para unidades físicas (Mt, barris) use "unidade" com o número como aparece
+#                      no documento: assim "88,4 Mt" e "88,4 milhões de toneladas" valem os dois.
+#   texto_esperado:    para respostas que não são número: lista de termos que precisam aparecer (ex.: [weg])
+#   fonte:             onde está a resposta (empresa, periodo e, se quiser, pagina). Usado para medir a busca.
+#
+# Tipo "sem_resposta": perguntas sobre algo que NÃO está nos documentos (ex.: um trimestre não indexado).
+# A resposta certa é o sistema dizer que não encontrou.
+
+perguntas:
+  # --- direta: o valor aparece no texto ---
+  - pergunta: Qual foi a receita operacional líquida da WEG no 3T26?
+    tipo: direta
+    valor_esperado: 10860.8   # p.1: "A Receita Operacional Líquida (ROL) foi de R$ 10.860,8 milhões no 3T26"
+    escala: milhoes
+    fonte: {empresa: weg, periodo: 3T26, pagina: 1}
+
+  - pergunta: Qual foi a produção de minério de ferro da Vale no 3T26?
+    tipo: direta
+    valor_esperado: 88.4      # p.2: "A produção de minério de ferro totalizou 88,4 Mt (-6% a/a)"
+    escala: unidade           # 94,4 Mt é o 3T25 (gráfico da p.3) e saiu em notícias como se fosse o 3T26
+    fonte: {empresa: vale, periodo: 3T26, pagina: [2, 3]}
+
+  - pergunta: Qual foi o índice de inadimplência acima de 90 dias do Itaú no 3T26?
+    tipo: direta
+    valor_esperado: 2.0       # p.8: "cresceu 0,1 p.p., fechando o trimestre em 2,0%"; também na tabela da p.5
+    escala: percentual
+    fonte: {empresa: itau, periodo: 3T26, pagina: [5, 8]}
+
+  # --- tabela: o valor só aparece numa tabela ---
+  - pergunta: Qual foi o resultado recorrente gerencial do Itaú no 3T26?
+    tipo: tabela
+    valor_esperado: 12617     # p.5, tabela "Em R$ milhões": Resultado Recorrente Gerencial 12.617 (3T26)
+    escala: milhoes
+    fonte: {empresa: itau, periodo: 3T26, pagina: 5}
+
+  - pergunta: Qual foi o EBITDA ajustado da Petrobras no 3T26, incluindo os eventos exclusivos?
+    tipo: tabela
+    valor_esperado: 85822     # p.6, tabela em R$ milhões: EBITDA ajustado 85.822 (3T26)
+    escala: milhoes           # sem eventos exclusivos seria R$ 94,5 bi (p.5): a pergunta testa essa distinção
+    fonte: {empresa: petrobras, periodo: 3T26, pagina: 6}
+
+  - pergunta: Qual foi a margem EBITDA ajustada da Ambev no 3T26?
+    tipo: tabela
+    valor_esperado: 33.7      # p.4, tabela: "% Margem EBITDA ajustada 33,9% 33,7%" (3T25, 3T26); também no texto da p.3
+    escala: percentual
+    fonte: {empresa: ambev, periodo: 3T26, pagina: [3, 4]}
+
+  # --- comparação entre trimestres da mesma empresa ---
+  - pergunta: Qual foi o lucro líquido da WEG no 2T26 e no 3T26?
+    tipo: comparacao_trimestres
+    valor_esperado: 1665.2    # p.6: "O lucro líquido no 3T26 foi de R$ 1.665,2 milhões"; 2T26: 1.558.633 (R$ mil, p.1)
+    escala: milhoes
+    fonte: {empresa: weg, periodo: 3T26, pagina: [1, 5, 6]}
+
+  - pergunta: Quanto foi a dívida líquida da Petrobras no 2T26 e no 3T26?
+    tipo: comparacao_trimestres
+    valor_esperado: 57847     # p.15, tabela em US$ milhões: Dívida líquida 57.847 (30.09.2026) e 60.388 (30.06.2026)
+    escala: milhoes           # em dólares: o release em R$ informa a dívida em US$
+    fonte: {empresa: petrobras, periodo: 3T26, pagina: [6, 15]}
+
+  # --- comparação entre empresas ---
+  - pergunta: Entre Itaú, Petrobras, Vale, WEG e Ambev, qual teve o maior lucro líquido no 3T26?
+    tipo: comparacao_empresas
+    texto_esperado: [petrobras]
+    # Petrobras R$ 39.750 mi (p.6); Itaú recorrente R$ 12.617 mi (p.5); Ambev R$ 4.366,3 mi (p.4);
+    # WEG R$ 1.665,2 mi (p.6); Vale US$ 1.255 mi (p.1, em dólares)
+
+  - pergunta: Entre WEG e Ambev, qual teve a maior margem EBITDA no 3T26?
+    tipo: comparacao_empresas
+    texto_esperado: [ambev]
+    # Ambev 33,7% ajustada (p.4); WEG 21,6% (p.1)
+
+  # --- sem resposta nos documentos ---
+  - pergunta: Qual foi o lucro líquido da WEG no 1T19?
+    tipo: sem_resposta
+
+  - pergunta: Qual foi o lucro líquido do Bradesco no 3T26?
+    tipo: sem_resposta
